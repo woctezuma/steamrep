@@ -1,0 +1,10 @@
+{
+  "123456789012345678": {
+    "connections": {
+      "steam": {
+        "id": "76561197960287930",
+        "name": "example-steam-profile"
+      }
+    }
+  }
+}
