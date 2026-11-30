@@ -13,6 +13,8 @@ The SteamRep dataset was published by [SteamRep][steamrep-homepage] as such:
 
 The dataset consists of a CSV file with 53,925 rows (including the header).
 
+The CSV file is committed in [`data/`](data/SteamRep_Profiles_BannedCaution_2024.csv) (SHA-256: `de68284f603f14f27d8b2bbb420f19e11d3f6532082593026edb3d1db44ca3a3`). The upstream archive link below is kept for reference only, since SteamRep services sunset at the end of August 2025.
+
 Each row contains the following fields concatenated with `","` :
 - `steamID64`, which [uniquely identify][steamid-doc] Steam accounts,
 - `summary_rep`, either `CAUTION` or `BANNED`,
@@ -81,9 +83,18 @@ To display stats about the dataset, run:
 python display_stats.py
 ```
 
+`data/profiles.json` is not committed (see `.gitignore`). Copy [`data/profiles.json.example`](data/profiles.json.example) to `data/profiles.json` and fill it with an export of Discord profiles, keyed by Discord ID, each with a `connections.steam.id` field.
+
 To filter Discord profiles (in `data/profiles.json`) to look for bans and cautions, run:
 ```sh
 python filter_members.py
+```
+
+## Testing
+
+To run the tests, run:
+```sh
+python -m unittest discover -s tests
 ```
 
 [steamrep-homepage]: <https://steamrep.com/>

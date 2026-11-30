@@ -1,6 +1,13 @@
 FOLDER_NAME = "data"
 
 
+def merge_dicts(*dicts: dict[str, str]) -> dict[str, str]:
+    merged = {}
+    for d in dicts:
+        merged.update(d)
+    return merged
+
+
 def compute_intersection(
     steam_ids: dict[str, str],
     banned_steam_ids: dict[str, str],
