@@ -1,2 +1,19 @@
+[project]
+name = "steamrep"
+version = "0.1.0"
+description = "Tools to analyze the SteamRep ban and caution dataset"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+
+[tool.ruff]
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["ALL"]
+# COM812 conflicts with ruff-format, which enforces trailing commas.
+# PT027 requires pytest, but tests use unittest.
+ignore = ["COM812", "D", "T201"]
+
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101"]
+"tests/**" = ["PT027", "S101"]

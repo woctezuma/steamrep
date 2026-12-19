@@ -1,9 +1,8 @@
 import csv
-from pathlib import Path
 
-from src.utils import FOLDER_NAME
+from src.utils import DATA_DIR
 
-STEAMREP_FNAME = f"{FOLDER_NAME}/SteamRep_Profiles_BannedCaution_2024.csv"
+STEAMREP_FNAME = DATA_DIR / "SteamRep_Profiles_BannedCaution_2024.csv"
 
 
 def get_steam_ids_from_steamrep(
@@ -13,10 +12,13 @@ def get_steam_ids_from_steamrep(
     banned_steam_ids = {}
     warned_steam_ids = {}
 
-    with Path(STEAMREP_FNAME).open() as f:
+    with STEAMREP_FNAME.open(encoding="utf-8", newline="") as f:
         steamrep_reader = csv.reader(f)
 
-        next(steamrep_reader)  # Skip the header row
+        header = next(steamrep_reader, None)
+        if header is None:
+            msg = f"Empty CSV file: {STEAMREP_FNAME}"
+            raise ValueError(msg)
 
         for row in steamrep_reader:
             if row[1] == "BANNED":
