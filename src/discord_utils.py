@@ -1,13 +1,13 @@
 import json
-from pathlib import Path
+from typing import Any
 
-from src.utils import FOLDER_NAME
+from src.utils import DATA_DIR
 
-DISCORD_FNAME = f"{FOLDER_NAME}/profiles.json"
+DISCORD_FNAME = DATA_DIR / "profiles.json"
 
 
-def load_discord_profiles() -> dict:
-    with Path(DISCORD_FNAME).open("r", encoding="utf8") as file:
+def load_discord_profiles() -> dict[str, Any]:
+    with DISCORD_FNAME.open(encoding="utf-8") as file:
         return json.load(file)
 
 
